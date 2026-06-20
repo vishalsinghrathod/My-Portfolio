@@ -23,7 +23,7 @@ import AlmaLogo from "./assets/education_logo/AlmaLogo.png";
 import aiResumeLogo from "./assets/work_logo/AI_resume.png";
 import vkitchenLogo from "./assets/work_logo/V-Kitchen.png";
 import vCartLogo from "./assets/work_logo/V-Cart.png";
-import edufordLogo from "./assets/work_logo/Eduford.png";
+import indoAILogo from "./assets/work_logo/Indo_AI.png"
 
 
 export const SkillsInfo = [
@@ -125,7 +125,30 @@ export const projects = [
       "ESLint",
       "Git & GitHub"
     ],
-    github: "https://github.com/vishalsinghrathod/V-CART-",
-    webapp: "https://v-cart-zeta.vercel.app/",
+    github: "https://github.com/vishalsinghrathod/V-Cart-New",
+    webapp: "https://v-cart-new.vercel.app/",
+  },
+
+  {
+    id: 3,
+    title: "Indo AI - Multimodal AI Assistant",
+    description:
+      "Developed **Indo-AI**, an AI-powered conversational assistant built with React.js and Google Gemini AI. The application enables users to interact through text, voice, and images, providing intelligent real-time responses. Users can type messages, use microphone-based voice input, or upload images directly from their device or camera for AI-powered visual analysis and question answering. The project focuses on delivering a responsive, user-friendly interface and seamless multimodal AI interactions across devices.",
+
+    image: indoAILogo,
+    tags: [
+      "React.js",
+      "JavaScript (ES6+)",
+      "Vite",
+      "Google Gemini API",
+      "React Icons",
+      "HTML5",
+      "CSS3",
+      "Git & GitHub"
+    ],
+    github: "https://github.com/vishalsinghrathod/Indo-AI",
+    webapp: "https://indo-ai.vercel.app/",
   }
+
+
 ];
