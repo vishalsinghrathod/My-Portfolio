@@ -1,9 +1,20 @@
+import { useState, useEffect } from 'react';
 import { Typewriter } from 'react-simple-typewriter';
 import Tilt from 'react-parallax-tilt';
 import profileImage from '../../assets/profile.jpg'
 import { motion } from 'framer-motion';
 
 const About = () => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -123,12 +134,13 @@ const About = () => {
             
             <Tilt
               className="w-56 h-56 sm:w-72 sm:h-72 md:w-[29rem] md:h-[29rem] border-[6px] border-cyan-700/60 hover:border-cyan-500 rounded-full overflow-hidden relative z-10 transition duration-300"
+              tiltEnable={!isMobile}
               tiltMaxAngleX={15}
               tiltMaxAngleY={15}
               perspective={1000}
-              scale={1.02}
+              scale={isMobile ? 1 : 1.02}
               transitionSpeed={1200}
-              gyroscope={true}
+              gyroscope={!isMobile}
             >
               <img
                 src={profileImage}

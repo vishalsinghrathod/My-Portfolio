@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { projects } from "../../constants";
 import { motion, AnimatePresence } from "framer-motion";
-import Tilt from "react-parallax-tilt";
 
 const Work = () => {
   const [selectedProject, setSelectedProject] = useState(null);
