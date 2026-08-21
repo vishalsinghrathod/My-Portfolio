@@ -4,6 +4,16 @@ import { motion, useScroll } from "framer-motion";
 
 const Education = () => {
   const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = React.useState(false);
+
+  React.useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 1024);
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
   
   // Track scroll position relative to the timeline container
   const { scrollYProgress } = useScroll({
@@ -64,10 +74,12 @@ const Education = () => {
         <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-[2px] bg-white/10 -translate-x-1/2"></div>
         
         {/* Dynamic Timeline Fill Line */}
-        <motion.div 
-          style={{ scaleY: scrollYProgress }}
-          className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-blue-500 via-cyan-500 to-teal-500 origin-top -translate-x-1/2"
-        />
+        {!isMobile && (
+          <motion.div 
+            style={{ scaleY: scrollYProgress }}
+            className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-blue-500 via-cyan-500 to-teal-500 origin-top -translate-x-1/2"
+          />
+        )}
 
         {/* Education Entries */}
         {education.map((edu, index) => {
@@ -105,7 +117,7 @@ const Education = () => {
                   md:w-[80%]
                   lg:w-[46%]
                   p-6 sm:p-7
-                  rounded-3xl border border-white/10 bg-[#0f0b29]/95 md:bg-[#0f0b29]/80 backdrop-blur-none md:backdrop-blur-md 
+                  rounded-3xl border border-white/10 bg-[#0f0b29]/95 md:bg-[#0f0b29]/80 md:backdrop-blur-md 
                   shadow-[0_0_20px_rgba(6,182,212,0.12)]
                   hover:border-cyan-500/40 transition-colors duration-300
                   ${isLeft ? "lg:mr-auto" : "lg:ml-auto"}

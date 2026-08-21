@@ -80,7 +80,7 @@ const Work = () => {
               transition={{ duration: 0.3 }}
               key={project.id}
               onClick={() => handleOpenModal(project)}
-              className="border border-white/10 bg-[#0f0b29]/95 md:bg-[#0f0b29]/80 backdrop-blur-none md:backdrop-blur-md rounded-2xl shadow-xl overflow-hidden cursor-pointer hover:border-cyan-500/30 transition-all duration-300 flex flex-col group hover:shadow-[0_0_30px_rgba(6,182,212,0.25)] w-full sm:w-[45%] lg:w-[30%] max-w-[360px]"
+              className="border border-white/10 bg-[#0f0b29]/95 md:bg-[#0f0b29]/80 md:backdrop-blur-md rounded-2xl shadow-xl overflow-hidden cursor-pointer md:hover:border-cyan-500/30 transition-colors duration-300 flex flex-col group md:hover:shadow-[0_0_30px_rgba(6,182,212,0.25)] w-full sm:w-[45%] lg:w-[30%] max-w-[360px]"
             >
               <div className="p-4 overflow-hidden relative">
                 <motion.img
@@ -129,7 +129,7 @@ const Work = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleCloseModal}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 md:bg-black/85 backdrop-blur-none md:backdrop-blur-sm p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 md:bg-black/85 md:backdrop-blur-sm p-4"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.92, y: 30 }}
@@ -137,7 +137,7 @@ const Work = () => {
               exit={{ opacity: 0, scale: 0.92, y: 30 }}
               transition={{ type: "spring", stiffness: 280, damping: 26 }}
               onClick={(e) => e.stopPropagation()} 
-              className="w-full max-w-2xl bg-[#09061d] md:bg-[#09061d]/95 backdrop-blur-none md:backdrop-blur-md rounded-3xl shadow-[0_0_50px_rgba(6,182,212,0.35)] border border-white/10 overflow-hidden cursor-default"
+              className="w-full max-w-2xl bg-[#09061d] md:bg-[#09061d]/95 md:backdrop-blur-md rounded-3xl shadow-[0_0_50px_rgba(6,182,212,0.35)] border border-white/10 overflow-hidden cursor-default"
             >
               <div className="flex justify-end p-4 absolute right-2 top-2 z-10">
                 <button

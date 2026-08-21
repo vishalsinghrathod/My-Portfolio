@@ -112,7 +112,7 @@ const About = () => {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05, boxShadow: '0 0 10px #06b6d4, 0 0 30px #06b6d4' }}
               whileTap={{ scale: 0.95 }}
-              className="inline-block text-white py-3.5 px-8 rounded-full mt-4 text-lg font-bold transition-all"
+              className="inline-block text-white py-3.5 px-8 rounded-full mt-4 text-lg font-bold"
               style={{
                 background: 'linear-gradient(90deg, #2563eb, #06b6d4)',
                 boxShadow: '0 0 2px #06b6d4, 0 0 20px rgba(6, 182, 212, 0.4)',

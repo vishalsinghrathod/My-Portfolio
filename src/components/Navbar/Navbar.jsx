@@ -9,8 +9,17 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("about");
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   // Check scroll and change navbar background
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
@@ -70,7 +79,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition duration-300 px-[7vw] md:px-[7vw] lg:px-[10vw] ${isScrolled ? "bg-[#050414]/98 md:bg-[#050414]/85 shadow-lg border-b border-white/5 backdrop-blur-none md:backdrop-blur-lg py-3" : "bg-transparent py-5"}`}>
+    <nav className={`fixed top-0 w-full z-50 transition duration-300 px-[7vw] md:px-[7vw] lg:px-[10vw] ${isScrolled ? "bg-[#050414]/98 md:bg-[#050414]/85 shadow-lg border-b border-white/5 md:backdrop-blur-lg py-3" : "bg-transparent py-5"}`}>
       <div className="text-white flex justify-between items-center">
 
         {/* Logo */}
@@ -86,28 +95,30 @@ const Navbar = () => {
         </div>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex space-x-6 text-gray-300 text-lg font-medium">
-          {menuItems.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <li key={item.id} className="relative py-1.5 px-3">
-                <button
-                  onClick={() => handleMenuItemClick(item.id)}
-                  className={`relative z-10 cursor-pointer transition-colors duration-300 ${isActive ? "text-white" : "hover:text-white"}`}
-                >
-                  {item.label}
-                </button>
-                {isActive && (
-                  <motion.div
-                    layoutId="activeNavTab"
-                    className="absolute inset-0 bg-[#06b6d4]/15 border-b-2 border-[#06b6d4] rounded-md z-0"
-                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                  />
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        {!isMobile && (
+          <ul className="hidden md:flex space-x-6 text-gray-300 text-lg font-medium">
+            {menuItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <li key={item.id} className="relative py-1.5 px-3">
+                  <button
+                    onClick={() => handleMenuItemClick(item.id)}
+                    className={`relative z-10 cursor-pointer transition-colors duration-300 ${isActive ? "text-white" : "hover:text-white"}`}
+                  >
+                    {item.label}
+                  </button>
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeNavTab"
+                      className="absolute inset-0 bg-[#06b6d4]/15 border-b-2 border-[#06b6d4] rounded-md z-0"
+                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                    />
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
 
         {/* Social Media Icons */}
         <div className="hidden md:flex items-center space-x-5">
@@ -146,7 +157,7 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="absolute top-16 left-1/2 transform -translate-x-1/2 w-[90%] bg-[#080720]/98 backdrop-blur-none z-50 rounded-2xl shadow-2xl border border-white/10 overflow-hidden md:hidden"
+            className="absolute top-16 left-1/2 transform -translate-x-1/2 w-[90%] bg-[#080720]/98 z-50 rounded-2xl shadow-2xl border border-white/10 overflow-hidden md:hidden"
           >
             <ul className="flex flex-col items-center space-y-5 py-6 text-gray-300 font-medium">
               {menuItems.map((item) => (

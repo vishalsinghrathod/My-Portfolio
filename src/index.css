@@ -3,9 +3,11 @@
 
 * {
     font-family: "Poppins", sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
 
-html {
+html, body {
+  background-color: #030712;
   scroll-behavior: smooth;
   scrollbar-color: #06b6d4 #030712;
   scrollbar-width: thin;
