@@ -1,8 +1,19 @@
+import { useState, useEffect } from "react";
 import { SkillsInfo } from "../../constants";
 import Tilt from "react-parallax-tilt";
 import { motion } from "framer-motion";
 
 const Skills = () => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
   const headerVariants = {
     hidden: { opacity: 0, y: -20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
@@ -68,19 +79,20 @@ const Skills = () => {
           <motion.div
             key={category.title}
             variants={cardVariants}
-            className="bg-[#0f0b29]/70 backdrop-blur-md px-6 sm:px-8 py-8 mb-6 w-full md:w-[49%] rounded-3xl border border-white/10 shadow-[0_0_25px_1px_rgba(6,182,212,0.12)] hover:border-cyan-500/30 transition-colors duration-300"
+            className="bg-[#0f0b29]/95 md:bg-[#0f0b29]/70 backdrop-blur-none md:backdrop-blur-md px-6 sm:px-8 py-8 mb-6 w-full md:w-[49%] rounded-3xl border border-white/10 shadow-[0_0_25px_1px_rgba(6,182,212,0.12)] hover:border-cyan-500/30 transition-colors duration-300"
           >
             <h3 className="text-2xl sm:text-3xl font-semibold text-[#22d3ee] mb-6 text-center text-glow">
               {category.title}
             </h3>
 
             <Tilt
+              tiltEnable={!isMobile}
               tiltMaxAngleX={8}
               tiltMaxAngleY={8}
               perspective={1200}
-              scale={1.01}
+              scale={isMobile ? 1 : 1.01}
               transitionSpeed={1000}
-              gyroscope={true}
+              gyroscope={!isMobile}
               className="w-full"
             >
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 w-full">

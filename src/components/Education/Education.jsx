@@ -105,7 +105,7 @@ const Education = () => {
                   md:w-[80%]
                   lg:w-[46%]
                   p-6 sm:p-7
-                  rounded-3xl border border-white/10 bg-[#0f0b29]/80 backdrop-blur-md 
+                  rounded-3xl border border-white/10 bg-[#0f0b29]/95 md:bg-[#0f0b29]/80 backdrop-blur-none md:backdrop-blur-md 
                   shadow-[0_0_20px_rgba(6,182,212,0.12)]
                   hover:border-cyan-500/40 transition-colors duration-300
                   ${isLeft ? "lg:mr-auto" : "lg:ml-auto"}

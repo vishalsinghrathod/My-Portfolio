@@ -70,7 +70,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition duration-300 px-[7vw] md:px-[7vw] lg:px-[10vw] ${isScrolled ? "bg-[#050414]/85 shadow-lg border-b border-white/5 backdrop-blur-lg py-3" : "bg-transparent py-5"}`}>
+    <nav className={`fixed top-0 w-full z-50 transition duration-300 px-[7vw] md:px-[7vw] lg:px-[10vw] ${isScrolled ? "bg-[#050414]/98 md:bg-[#050414]/85 shadow-lg border-b border-white/5 backdrop-blur-none md:backdrop-blur-lg py-3" : "bg-transparent py-5"}`}>
       <div className="text-white flex justify-between items-center">
 
         {/* Logo */}
@@ -146,7 +146,7 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="absolute top-16 left-1/2 transform -translate-x-1/2 w-[90%] bg-[#080720]/95 backdrop-blur-xl z-50 rounded-2xl shadow-2xl border border-white/10 overflow-hidden md:hidden"
+            className="absolute top-16 left-1/2 transform -translate-x-1/2 w-[90%] bg-[#080720]/98 backdrop-blur-none z-50 rounded-2xl shadow-2xl border border-white/10 overflow-hidden md:hidden"
           >
             <ul className="flex flex-col items-center space-y-5 py-6 text-gray-300 font-medium">
               {menuItems.map((item) => (
