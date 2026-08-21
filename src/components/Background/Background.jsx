@@ -53,7 +53,8 @@ const Background = () => {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="absolute top-[10%] left-[10%] w-[35vw] h-[35vw] max-w-[500px] max-h-[500px] rounded-full bg-blue-600 opacity-20 blur-[120px]"
+            style={{ willChange: "transform" }}
+            className="absolute top-[10%] left-[10%] w-[35vw] h-[35vw] max-w-[500px] max-h-[500px] rounded-full bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.18)_0%,transparent_70%)]"
           />
 
           {/* Floating Blob 2 - Neon Cyan */}
@@ -64,7 +65,8 @@ const Background = () => {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="absolute bottom-[20%] right-[10%] w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] rounded-full bg-cyan-600 opacity-15 blur-[130px]"
+            style={{ willChange: "transform" }}
+            className="absolute bottom-[20%] right-[10%] w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] rounded-full bg-[radial-gradient(circle_at_center,rgba(8,145,178,0.15)_0%,transparent_70%)]"
           />
 
           {/* Floating Blob 3 - Emerald/Teal */}
@@ -75,7 +77,8 @@ const Background = () => {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="absolute top-[40%] left-[45%] w-[30vw] h-[30vw] max-w-[400px] max-h-[400px] rounded-full bg-teal-600 opacity-15 blur-[110px]"
+            style={{ willChange: "transform" }}
+            className="absolute top-[40%] left-[45%] w-[30vw] h-[30vw] max-w-[400px] max-h-[400px] rounded-full bg-[radial-gradient(circle_at_center,rgba(13,148,136,0.15)_0%,transparent_70%)]"
           />
         </>
       )}

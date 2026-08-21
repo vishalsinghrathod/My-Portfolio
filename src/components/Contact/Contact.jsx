@@ -79,7 +79,7 @@ const Contact = () => {
         viewport={{ once: true, margin: "-100px" }}
         transition={{ type: "spring", stiffness: 80, damping: 15 }}
         whileHover={{ boxShadow: "0 0 35px rgba(6, 182, 212, 0.25)" }}
-        className="mt-8 w-full max-w-md bg-[#0f0b29]/95 md:bg-[#0f0b29]/75 md:backdrop-blur-md p-8 rounded-3xl shadow-xl border border-white/10 relative z-10"
+        className="mt-8 w-full max-w-md bg-[#0f0b29]/90 p-8 rounded-3xl shadow-xl border border-white/10 relative z-10"
       >
         <h3 className="text-xl font-bold text-white text-center mb-6 tracking-wide text-glow">
           Connect With Me <span className="ml-1">🚀</span>
